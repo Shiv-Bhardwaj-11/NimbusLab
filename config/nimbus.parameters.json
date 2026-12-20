@@ -1,0 +1,79 @@
+{
+  "cluster": {
+    "hostCount": 4,
+    "hostIds": ["host-01", "host-02", "host-03", "host-04"],
+    "physicalCoresPerHost": 16,
+    "physicalRamGbPerHost": 32,
+    "cpuOvercommitRatio": 1.5,
+    "ramOvercommitRatio": 1.0,
+    "virtualVcpuPerHost": 24,
+    "virtualRamGbPerHost": 32
+  },
+  "placement": {
+    "defaultPolicy": "best-fit",
+    "allowedPolicies": ["best-fit", "first-fit"]
+  },
+  "billing": {
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "vcpuPerHourRate": 3.0,
+    "ramGbPerHourRate": 0.5
+  },
+  "osImages": [
+    {
+      "id": "ubuntu-24.04-lts",
+      "name": "Ubuntu 24.04 LTS",
+      "family": "linux",
+      "minVcpu": 1,
+      "minRamGb": 1,
+      "description": "General-purpose lab Linux with GCC, Python 3.12, and Docker"
+    },
+    {
+      "id": "debian-12-bookworm",
+      "name": "Debian 12 Bookworm",
+      "family": "linux",
+      "minVcpu": 1,
+      "minRamGb": 1,
+      "description": "Lightweight stable Linux for databases and web services"
+    },
+    {
+      "id": "alpine-3.20-micro",
+      "name": "Alpine Linux 3.20",
+      "family": "linux",
+      "minVcpu": 1,
+      "minRamGb": 1,
+      "description": "Minimal container-ready micro VM for microservices labs"
+    },
+    {
+      "id": "rocky-9-hpc",
+      "name": "Rocky Linux 9 HPC",
+      "family": "linux",
+      "minVcpu": 2,
+      "minRamGb": 2,
+      "description": "Enterprise RHEL-compatible image for OS & networking labs"
+    },
+    {
+      "id": "windows-server-2022-lab",
+      "name": "Windows Server 2022 Lab",
+      "family": "windows",
+      "minVcpu": 2,
+      "minRamGb": 4,
+      "description": "GUI lab environment for .NET and enterprise administration"
+    }
+  ],
+  "energyModel": {
+    "idleHostWatts": 85,
+    "activeBaseWatts": 140,
+    "wattsPerVcpu": 4.5,
+    "electricityInrPerKwh": 8.5,
+    "co2KgPerKwh": 0.82
+  },
+  "abesLabPresets": {
+    "defaultBatchQuotas": [
+      { "tenantId": "cs-3a", "label": "B.Tech CS-3A (OS Lab)", "maxVcpu": 24, "maxRamGb": 32 },
+      { "tenantId": "cs-3b", "label": "B.Tech CS-3B (DBMS Lab)", "maxVcpu": 24, "maxRamGb": 32 },
+      { "tenantId": "ai-ml-4a", "label": "AI & ML 4A (Deep Learning)", "maxVcpu": 32, "maxRamGb": 48 },
+      { "tenantId": "exam-cell", "label": "ABES Practical Exam Cell", "maxVcpu": 96, "maxRamGb": 128 }
+    ]
+  }
+}

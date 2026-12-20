@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-surface-elevated);
+  --color-muted-well: var(--bg-surface-muted);
+  --color-accent: var(--accent-primary);
+  --color-indigo-accent: var(--accent-secondary);
+}
+
+@layer base {
+  /* ========================================================================
+     1. Obsidian Void (Dark Mode — Spline / Skiper / Kestrel Aesthetic)
+     ======================================================================== */
+  :root,
+  html.dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-canvas: #050507;
+    --bg-void: #000000;
+    --bg-surface: #0c0c0f;
+    --bg-surface-elevated: #141419;
+    --bg-surface-muted: #08080b;
+    --bg-glass: rgba(12, 12, 15, 0.72);
+    --bg-dock: rgba(15, 15, 19, 0.82);
+    --bg-input: rgba(10, 10, 13, 0.92);
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(59, 130, 246, 0.55);
+
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    --accent-primary: #3b82f6;
+    --accent-primary-strong: #2563eb;
+    --accent-primary-contrast: #ffffff;
+    --accent-primary-soft: rgba(59, 130, 246, 0.14);
+
+    --accent-cyan: #38bdf8;
+    --accent-secondary: #f59e0b;
+    --accent-secondary-soft: rgba(245, 158, 11, 0.14);
+
+    --cta-bg: #ffffff;
+    --cta-text: #050507;
+
+    --status-ok: #10b981;
+    --status-ok-text: #6ee7b7;
+    --status-ok-soft: rgba(16, 185, 129, 0.13);
+
+    --status-warn: #f59e0b;
+    --status-warn-text: #fcd34d;
+    --status-warn-soft: rgba(245, 158, 11, 0.14);
+
+    --status-danger: #f43f5e;
+    --status-danger-text: #fda4af;
+    --status-danger-soft: rgba(244, 63, 94, 0.15);
+
+    --status-eco: #22c55e;
+    --status-eco-text: #86efac;
+    --status-eco-soft: rgba(34, 197, 94, 0.13);
+
+    --grid-line: rgba(255, 255, 255, 0.038);
+    --dot-color: rgba(255, 255, 255, 0.12);
+    --spotlight-color: rgba(255, 255, 255, 0.08);
+    --aura-primary: rgba(59, 130, 246, 0.08);
+    --aura-secondary: rgba(161, 161, 170, 0.05);
+
+    --shadow-card: 0 12px 36px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --shadow-elevated: 0 24px 56px -18px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-glow: 0 0 32px -8px rgba(59, 130, 246, 0.42);
+
+    --scrollbar-track: #050507;
+    --scrollbar-thumb: #27272a;
+    --scrollbar-thumb-hover: #3f3f46;
+  }
+
+  /* ========================================================================
+     2. Recent Gallery (Light Mode — recent.design Airy Gallery Aesthetic)
+     ======================================================================== */
+  html.light,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --bg-canvas: #fafafa;
+    --bg-void: #f4f4f5;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ffffff;
+    --bg-surface-muted: #f4f4f6;
+    --bg-glass: rgba(255, 255, 255, 0.82);
+    --bg-dock: rgba(255, 255, 255, 0.88);
+    --bg-input: #ffffff;
+
+    --border-subtle: rgba(9, 9, 11, 0.08);
+    --border-default: rgba(9, 9, 11, 0.14);
+    --border-strong: rgba(37, 99, 235, 0.50);
+
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+
+    --accent-primary: #2563eb;
+    --accent-primary-strong: #1d4ed8;
+    --accent-primary-contrast: #ffffff;
+    --accent-primary-soft: rgba(37, 99, 235, 0.10);
+
+    --accent-cyan: #0284c7;
+    --accent-secondary: #d97706;
+    --accent-secondary-soft: rgba(217, 119, 6, 0.10);
+
+    --cta-bg: #09090b;
+    --cta-text: #ffffff;
+
+    --status-ok: #059669;
+    --status-ok-text: #065f46;
+    --status-ok-soft: rgba(5, 150, 105, 0.10);
+
+    --status-warn: #d97706;
+    --status-warn-text: #92400e;
+    --status-warn-soft: rgba(217, 119, 6, 0.10);
+
+    --status-danger: #e11d48;
+    --status-danger-text: #9f1239;
+    --status-danger-soft: rgba(225, 29, 72, 0.10);
+
+    --status-eco: #16a34a;
+    --status-eco-text: #166534;
+    --status-eco-soft: rgba(22, 163, 74, 0.10);
+
+    --grid-line: rgba(9, 9, 11, 0.045);
+    --dot-color: rgba(9, 9, 11, 0.11);
+    --spotlight-color: rgba(37, 99, 235, 0.08);
+    --aura-primary: rgba(37, 99, 235, 0.06);
+    --aura-secondary: rgba(113, 113, 122, 0.05);
+
+    --shadow-card: 0 10px 30px -12px rgba(9, 9, 11, 0.08), 0 1px 2px rgba(9, 9, 11, 0.04);
+    --shadow-elevated: 0 20px 44px -14px rgba(9, 9, 11, 0.14), 0 2px 6px rgba(9, 9, 11, 0.05);
+    --shadow-glow: 0 0 28px -6px rgba(37, 99, 235, 0.24);
+
+    --scrollbar-track: #f4f4f5;
+    --scrollbar-thumb: #d4d4d8;
+    --scrollbar-thumb-hover: #a1a1aa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Utility Classes & Anti-Boxy Hairline Surfaces
+   ========================================================================== */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nimbus-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.nimbus-panel-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-elevated);
+}
+
+.nimbus-panel-glass {
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.nimbus-dock-glass {
+  background-color: var(--bg-dock);
+  border: 1px solid var(--border-default);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.nimbus-well {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.nimbus-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+
+.nimbus-input::placeholder {
+  color: var(--text-muted);
+}
+
+.nimbus-input:focus {
+  border-color: var(--accent-primary);
+}
+
+/* ==========================================================================
+   Spline / Kestrel / Skiper / Aceternity Surface Primitives
+   ========================================================================== */
+
+/** Architectural dot grid for Kestrel node canvas & Spline stage */
+.nimbus-dot-grid {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/** Radial vignette mask fading grid cleanly into obsidian/gallery void */
+.nimbus-hero-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/** Cursor-tracking radial spotlight border & surface glow (--mouse-x, --mouse-y) */
+.nimbus-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.nimbus-spotlight-card::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.nimbus-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/** Skiper 41 progressive edge blur masks */
+.nimbus-edge-blur-top {
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 45%, transparent 100%);
+}
+
+.nimbus-edge-blur-bottom {
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.72) 45%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.72) 45%, transparent 100%);
+}
+
+/** 3D perspective stage helpers */
+.nimbus-perspective {
+  perspective: 1200px;
+}
+
+.nimbus-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/** Spline CAD bounding selection frame */
+.nimbus-cad-frame {
+  position: relative;
+  display: inline-block;
+  border: 1px solid var(--accent-primary);
+  padding: 0.08em 0.34em;
+}
+
+/* ==========================================================================
+   Animated Telemetry Grid, Beam Flow & Subtle Monochrome Aura
+   ========================================================================== */
+
+@keyframes nimbus-aura-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(16px, -10px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes nimbus-beam-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes nimbus-scan-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.nimbus-grid-backdrop {
+  position: relative;
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.nimbus-aura-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nimbus-aura-layer::before,
+.nimbus-aura-layer::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  animation: nimbus-aura-drift 16s ease-in-out infinite;
+}
+
+.nimbus-aura-layer::before {
+  top: -14%;
+  left: 16%;
+  height: 340px;
+  width: 520px;
+  background: radial-gradient(circle, var(--aura-primary) 0%, transparent 72%);
+}
+
+.nimbus-aura-layer::after {
+  right: 10%;
+  bottom: -16%;
+  height: 360px;
+  width: 500px;
+  background: radial-gradient(circle, var(--aura-secondary) 0%, transparent 72%);
+  animation-delay: -8s;
+}
+
+.nimbus-beam-flow {
+  stroke-dasharray: 6 6;
+  animation: nimbus-beam-dash 1.2s linear infinite;
+}
+
+.nimbus-scanline-sweep {
+  animation: nimbus-scan-sweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Safety & Custom Scrollbars
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nimbus-aura-layer::before,
+  .nimbus-aura-layer::after,
+  .nimbus-beam-flow,
+  .nimbus-scanline-sweep {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

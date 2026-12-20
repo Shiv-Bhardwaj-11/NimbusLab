@@ -1,0 +1,23 @@
+{
+  "name": "nimbuslab-mini-iaas",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:db": "npm run db:local --workspace=backend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "test": "npm test --workspace=backend",
+    "test:e2e": "playwright test",
+    "start": "npm start --workspace=backend"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

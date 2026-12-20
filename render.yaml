@@ -1,0 +1,52 @@
+# ==============================================================================
+# NimbusLab Mini IaaS Console — Zero-Cost Render Blueprint
+# Free tiers only (plan: free, no credit/debit card required)
+# ==============================================================================
+
+services:
+  # 1. Control Plane REST API (Node.js + TypeScript + Express)
+  - type: web
+    name: nimbuslab-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build --workspace=backend && npm run build --workspace=frontend
+    startCommand: npm run start --workspace=backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: SERVE_STATIC
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: STUDENT_ROLL_NO
+        sync: false
+      - key: STUDENT_NAME
+        sync: false
+      - key: STUDENT_SECTION
+        sync: false
+      - key: GIT_COMMIT_SHA
+        sync: false
+
+  # 2. Optional Static Frontend on Render (if not deploying frontend to Vercel Hobby)
+  - type: web
+    name: nimbuslab-web
+    runtime: static
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build --workspace=frontend
+    staticPublishPath: frontend/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
