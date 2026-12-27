@@ -187,9 +187,9 @@ curl -s "http://localhost:3001/api/tenants/cs-3a/bill" \
 ## 7. Links
 
 - **GitHub Repository**: `https://github.com/Shiv-Bhardwaj-11/NimbusLab`
-- **Live Demo (Vercel Hobby Frontend)**: `https://<your-project>.vercel.app` *(replace after Vercel deploy)*
-- **Live Backend API (Render Free)**: `https://<your-api>.onrender.com` *(replace after Render deploy)*
-- **Live `/health` Endpoint**: `https://<your-api>.onrender.com/health`
+- **Live Demo (Vercel Hobby Frontend)**: `https://nimbuslab-lime.vercel.app`
+- **Live Backend API (Render Free)**: `https://nimbuslab-api-jpdv.onrender.com`
+- **Live `/health` Endpoint**: `https://nimbuslab-api-jpdv.onrender.com/health`
 - **Demo Video (2–3 min, Unlisted YouTube / Drive)**: `<DEMO_VIDEO_URL>` *(replace after recording)*
 - **Architecture Diagram**: [`docs/architecture.png`](docs/architecture.png) | [`docs/architecture.pdf`](docs/architecture.pdf)
 - **Design Comparison & Option Grilling**: [`docs/DESIGN_COMPARISON.md`](docs/DESIGN_COMPARISON.md)
