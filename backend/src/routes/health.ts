@@ -31,7 +31,7 @@ function resolveCommitSha(): string {
 export const healthRouter = Router();
 
 healthRouter.get('/', (_req, res) => {
-  const rollNo = process.env.STUDENT_ROLL_NO?.trim() || '2026-CS-000';
+  const rollNo = process.env.STUDENT_ROLL_NO?.trim() || '2500320101071';
   res.status(200).json({
     roll_no: rollNo,
     problem: 1,

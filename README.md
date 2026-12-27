@@ -8,7 +8,7 @@
 
 - **Project**: NimbusLab Mini IaaS Console
 - **Problem Chosen**: Problem 1 · NimbusLab
-- **Student**: `<STUDENT_NAME>` · **Roll No**: `<STUDENT_ROLL_NO>` · **Section**: `<STUDENT_SECTION>`
+- **Student**: Shiv Bhardwaj · **Roll No**: `2500320101071` · **Section**: `CSE-31`
 - **Summary (13 words)**: Stateless mini IaaS control plane for VM placement, live migration, and event billing.
 
 ---
@@ -200,8 +200,8 @@ curl -s "http://localhost:3001/api/tenants/cs-3a/bill" \
 
 I declare that this NimbusLab Mini IaaS Console submission for **Cloud Hackathon 2026 (Problem 1)** is my own work, designed, implemented, and verified using zero-cost card-free cloud tiers with all secrets externalized via `.env.example`.
 
-- **Student Name**: `<STUDENT_NAME>` *(configured via `STUDENT_NAME` env var)*
-- **Roll Number**: `<STUDENT_ROLL_NO>` *(configured via `STUDENT_ROLL_NO` env var)*
-- **Section**: `<STUDENT_SECTION>` *(configured via `STUDENT_SECTION` env var)*
+- **Student Name**: Shiv Bhardwaj *(also configurable via `STUDENT_NAME` env var)*
+- **Roll Number**: `2500320101071` *(also configurable via `STUDENT_ROLL_NO` env var)*
+- **Section**: `CSE-31` *(also configurable via `STUDENT_SECTION` env var)*
 - **Institution**: ABES Engineering College, Ghaziabad
-- **AI Tools Used**: `<AI_TOOLS_USED>` *(declare AI coding/design assistants used and what for)*
+- **AI Tools Used**: Antigravity AI assistant (used for architecture comparison, TypeScript/React/Express implementation, Playwright E2E/API testing, and documentation/diagram generation; all code reviewed and verified).
