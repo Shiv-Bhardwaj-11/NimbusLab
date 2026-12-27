@@ -23,6 +23,8 @@ playwright-report/
 test-results/
 coverage/
 .nyc_output/
+*.webm
+*.mp4
 
 # Logs
 logs/
