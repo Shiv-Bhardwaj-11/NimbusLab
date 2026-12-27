@@ -186,7 +186,7 @@ curl -s "http://localhost:3001/api/tenants/cs-3a/bill" \
 
 ## 7. Links
 
-- **GitHub Repository**: `https://github.com/<your-username>/nimbuslab-iaas-console` *(replace upon push)*
+- **GitHub Repository**: `https://github.com/Shiv-Bhardwaj-11/NimbusLab`
 - **Live Demo (Vercel Hobby Frontend)**: `https://<your-project>.vercel.app` *(replace after Vercel deploy)*
 - **Live Backend API (Render Free)**: `https://<your-api>.onrender.com` *(replace after Render deploy)*
 - **Live `/health` Endpoint**: `https://<your-api>.onrender.com/health`
