@@ -3,6 +3,7 @@ import {
   Command,
   Flame,
   Lock,
+  LogOut,
   Moon,
   Plus,
   RefreshCw,
@@ -126,6 +127,7 @@ export interface TopFlowRibbonProps {
   examModeAllowedTenant: string;
   theme: ThemeMode;
   onToggleTheme: () => void;
+  onSignOut?: () => void;
   statusNotice: string | null;
   onDismissNotice: () => void;
   clusterSummary: {
@@ -156,6 +158,7 @@ export function TopFlowRibbon({
   examModeAllowedTenant,
   theme,
   onToggleTheme,
+  onSignOut,
   statusNotice,
   onDismissNotice,
   clusterSummary,
@@ -423,6 +426,21 @@ export function TopFlowRibbon({
               <Plus className="h-3.5 w-3.5 stroke-[2.5] sm:h-4 sm:w-4" />
               <span>Launch VM</span>
             </motion.button>
+
+            {onSignOut && (
+              <motion.button
+                {...BUTTON_INTERACTION}
+                type="button"
+                onClick={onSignOut}
+                data-testid="sign-out-btn"
+                title="Sign Out / Return to Login Page"
+                aria-label="Sign Out"
+                className="nimbus-panel-glass inline-flex h-9 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:h-11"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden 2xl:inline">Sign Out</span>
+              </motion.button>
+            )}
           </div>
         </div>
       </header>

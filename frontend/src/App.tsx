@@ -23,6 +23,7 @@ import { FloatingDock, type DockSectionId } from './components/FloatingDock';
 import { HeatmapView } from './components/HeatmapView';
 import { HeroCluster3D } from './components/HeroCluster3D';
 import { HostDashboard } from './components/HostDashboard';
+import { LoginPage } from './components/LoginPage';
 import { RejectionBanner } from './components/RejectionBanner';
 import { Stage1WorkloadStudio } from './components/Stage1WorkloadStudio';
 import { StageHandoffFooter } from './components/StageHandoffFooter';
@@ -74,9 +75,26 @@ const TAB_SECTION_IDS: Record<NavTabId, string> = {
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
-  const [persona, setPersona] = useState<PersonaState>({
-    role: 'admin',
-    tenantId: '',
+  const [authenticated, setAuthenticated] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('nimbuslab-auth') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [persona, setPersona] = useState<PersonaState>(() => {
+    try {
+      const raw = localStorage.getItem('nimbuslab-persona');
+      if (raw) {
+        const parsed = JSON.parse(raw) as PersonaState;
+        if (parsed && (parsed.role === 'admin' || parsed.role === 'tenant')) {
+          return { role: parsed.role, tenantId: parsed.tenantId ?? '' };
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    return { role: 'admin', tenantId: '' };
   });
   const [activeStage, setActiveStage] = useState<FlowStageId>('workload');
   const [activeDockItem, setActiveDockItem] = useState<DockSectionId>('abes');
@@ -116,6 +134,33 @@ export function App() {
 
   const handleToggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const handleLogin = useCallback(
+    (nextPersona: PersonaState, operatorLabel: string) => {
+      setPersona(nextPersona);
+      setAuthenticated(true);
+      setGlobalRejection(null);
+      setStatusNotice(`Signed in as ${operatorLabel}.`);
+      try {
+        localStorage.setItem('nimbuslab-auth', '1');
+        localStorage.setItem('nimbuslab-persona', JSON.stringify(nextPersona));
+      } catch {
+        // Ignore storage write errors
+      }
+    },
+    [],
+  );
+
+  const handleSignOut = useCallback(() => {
+    setAuthenticated(false);
+    setGlobalRejection(null);
+    setStatusNotice(null);
+    try {
+      localStorage.removeItem('nimbuslab-auth');
+    } catch {
+      // Ignore storage write errors
+    }
   }, []);
 
   const refreshAll = useCallback(
@@ -415,6 +460,19 @@ export function App() {
     return { runningVms, usedVcpu, totalVcpu, activeHosts };
   }, [hosts]);
 
+  if (!authenticated) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <LoginPage
+          health={health}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          onLogin={handleLogin}
+        />
+      </MotionConfig>
+    );
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="nimbus-grid-backdrop relative min-h-screen text-[var(--text-primary)]">
@@ -435,6 +493,7 @@ export function App() {
             examModeAllowedTenant={config?.examMode.allowedTenant ?? 'exam-cell'}
             theme={theme}
             onToggleTheme={handleToggleTheme}
+            onSignOut={handleSignOut}
             statusNotice={statusNotice}
             onDismissNotice={() => setStatusNotice(null)}
             clusterSummary={clusterSummary}
